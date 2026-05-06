@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 
+        ============================================
+        META TAGS
+        ============================================
+        charset=UTF-8: permite usar caracteres especiales (tildes, ñ, emojis)
+        viewport: hace que la página se vea bien en celulares
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Explorador API Colombia</title>
+    
+    <!-- Enlazamos el archivo de estilos CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        ============================================
+        HEADER: Encabezado de la página
+        ============================================
+        Es lo primero que ve el usuario
+    -->
+    <header>
+        <h1>🇨🇴 Explorador API Colombia</h1>
+        <p>Busca presidentes, regiones o datos del país</p>
+    </header>
+
+    <!-- 
+        ============================================
+        MAIN: Contenido principal
+        ============================================
+        Aquí va todo lo interactivo
+    -->
+    <main>
+        
+        <!-- 
+            SECCIÓN 1: LOADING (estado de carga)
+            - hidden: clase CSS que oculta el elemento
+            - Se muestra solo mientras fetch() está trabajando
+        -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>  <!-- Círculo giratorio animado -->
+            <p>Cargando datos...</p>      <!-- Texto informativo -->
+        </div>
+
+        <!-- 
+            SECCIÓN 2: ERROR
+            - También empieza oculto
+            - Solo aparece si fetch() falla
+        -->
+        <div id="error" class="error hidden">
+            <p>❌ <span id="error-msg"></span></p>  <!-- Aquí va el mensaje de error -->
+            <button onclick="cargarDatos()">🔄 Reintentar</button>
+        </div>
+
+        <!-- 
+            SECCIÓN 3: CONTROLES DE BÚSQUEDA
+            ============================================
+            Tres elementos que el usuario interactúa:
+        -->
+        <div class="buscador">
+            
+            <!-- 
+                SELECT: Menú desplegable
+                Cada <option> tiene un value que es el endpoint de la API
+                Ej: "President" → se concatena con BASE_URL
+            -->
+            <select id="tipo-busqueda">
+                <option value="President">👤 Presidentes</option>
+                <option value="Region">🗺️ Regiones</option>
+                <option value="Country/Colombia">📊 Colombia (info general)</option>
+            </select>
+            
+            <!-- 
+                INPUT: Campo de texto para filtrar
+                - placeholder: texto gris de ayuda
+                - autocomplete="off": evita sugerencias del navegador
+            -->
+            <input 
+                type="text" 
+                id="input-buscar" 
+                placeholder="Escribe para filtrar..."
+                autocomplete="off"
+            >
+            
+            <!-- 
+                BUTTON: Botón para recargar datos manualmente
+                Útil si quieres cambiar de categoría sin esperar
+            -->
+            <button id="btn-cargar">🔄 Cargar</button>
+        </div>
+
+        <!-- 
+            SECCIÓN 4: CONTADOR
+            Muestra cuántos resultados hay
+            Se actualiza dinámicamente con JavaScript
+        -->
+        <p id="contador" class="contador"></p>
+
+        <!-- 
+            SECCIÓN 5: RESULTADOS
+            ============================================
+            Contenedor VACÍO inicialmente.
+            JavaScript inserta aquí las tarjetas dinámicamente.
+        -->
+        <div id="resultados" class="resultados">
+            <!-- Las tarjetas aparecerán aquí -->
+        </div>
+    </main>
+
+    <!-- Footer simple con enlace a la API -->
+    <footer>
+        <p>Datos de <a href="https://api-colombia.com" target="_blank">api-colombia.com</a></p>
+    </footer>
+
+    <!-- 
+        ============================================
+        SCRIPT: Enlazamos el JavaScript
+        ============================================
+        ¿Por qué al final del body?
+        Para que el HTML cargue PRIMERO, luego el JS.
+        Si pones el script en el <head>, el JS ejecutaría antes de que existan los elementos del DOM.
+    -->
+    <script src="script.js"></script>
+</body>
+</html>
